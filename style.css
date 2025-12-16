@@ -1,0 +1,758 @@
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --SoftBaby-color: #E0CEC0;
+    --LightPink-color: #D7AF9F;
+    --Lightbrown-color: #C5815B;
+    --Burntbrown: #8C5648;
+    --OpaqueWine: #7A5151;
+    --DarkerShade: #4d2f2f;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: var(--OpaqueWine);
+    background-color: var(--SoftBaby-color);
+    line-height: 1.0;
+}
+
+/* header ------------------------------------------------------------------------ */
+
+.header {
+    position: sticky;
+    align-items: center;
+    top: 0;
+    background-color: var(--OpaqueWine);
+    z-index: 00;
+    animation: slidedown 0.5s ease-out;
+    box-shadow: var(--DarkerShade)
+}
+
+
+span {
+    font-family: "coyote-rough", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 300PX;
+}
+
+@keyframes slidedown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* barra de navegação ---------------------------------------------------------------------- */
+
+/* .navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.1rem 0;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.navbar img {
+    width: 180px;
+    display: flex;
+    align-items: center;
+} */
+
+/* NAVBAR************** */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    /* <-- empurra logo para a esquerda e links para a direita */
+    align-items: center;
+    padding: 0.5rem 2rem;
+    /* espaço para o logo não encostar */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo img {
+    width: 150px;
+    display: block;
+}
+
+
+/* LINKS DO MENU */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-family: "Chelsea Market", system-ui;
+    position: relative;
+    transition: var(--transition);
+    font-weight: 400;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary-color);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* inicio -------------------------------------------------------------------------------- */
+
+.inicio {
+    padding: 2rem 3%;
+    max-width: 1600px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.inicio h2 {
+    font-size: 2.5rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.about-content h2 {
+
+    justify-content: first baseline;
+
+}
+
+
+/* CAROSSEL *************************************************/
+
+/* Deixar todos os slides no mesmo tamanho */
+.carousel-img img {
+    height: 800px;
+    object-fit: cover;
+}
+
+/* Degradê */
+.carousel-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #4d2f2fbd 20%, transparent 80%);
+    z-index: 1;
+}
+
+/* Texto por cima */
+.carousel-text {
+    position: absolute;
+    z-index: 2;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+    font-family: "Chelsea Market", cursive;
+    text-shadow: 2px 2px 5px #000;
+}
+
+.carousel-text h2 {
+    font-size: 2.5rem;
+}
+
+.carousel-text span {
+
+    font-size: 13.5rem;
+}
+
+/* Botão da loja */
+.carousel-btn {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #4d2f2f;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.carousel-btn:hover {
+    background-color: #2e1818;
+}
+
+
+
+/* Menu ------------------------------------------------------------------------------------ */
+
+.menu {
+    background-color: #C5815B;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    max-width: 3000px;
+    margin: 60;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+.menu img {
+    width: 450px;
+    aspect-ratio: inherit;
+    overflow: hidden;
+    border-radius: 70px;
+}
+
+.menu h2 {
+    text-align: center;
+    line-height: 0.8;
+    size: 300;
+    font-weight: 600;
+}
+
+.menu p {
+    text-align: center;
+    font-size: 30px;
+    font-family: "Chelsea Market", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+.menu-button {
+    background-color: var(--Burntbrown);
+    color: var(--LightPink-color);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    align-items: center;
+    margin: 30px 30px;
+}
+
+.menu-button a{
+    text-decoration: none;
+    color: var(--LightPink-color);
+}
+
+.menu-button:hover {
+    transform: translateY(-3px);
+    transition: var(--transition);
+    background-color: var(--OpaqueWine);
+    color: var(--SoftBaby-color);
+}
+
+.cardapio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GATINHOS ------------------------------------------------------------------------------- */
+
+.cats {
+    padding: 5rem 5%;
+    background-color: var(--light-bg);
+    text-align: center;
+}
+
+.cats h2 {
+    font-size: 2.5rem;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+.cats img {
+    width: 800px;
+    aspect-ratio: inherit;
+    overflow: hidden;
+    border-radius: 70px;
+}
+
+.cats p {
+    margin: 30px 30px;
+    font-size: 30px;
+    font-family: "Chelsea Market", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.adopt {
+    background-color: var(--Burntbrown);
+    color: var(--LightPink-color);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    align-items: center;
+    margin: 30px 30px;
+}
+
+.adopt:hover {
+    transform: translateY(-3px);
+    transition: var(--transition);
+    background-color: var(--OpaqueWine);
+    color: var(--SoftBaby-color);
+}
+
+/*  SOBRE NÓS------------------------------------------------------------------------------ */
+/* 
+.info {
+    margin-top: 99rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    max-width: 2000px;
+    width: 80%;
+    margin: auto;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+.info img {
+    width: 450px;
+    aspect-ratio: inherit;
+    border-radius: 70px;
+    flex-direction: column;
+    display: flex;
+
+}
+
+.us h3 {
+    text-align: center;
+    line-height: 0.8;
+    size: 300;
+    font-weight: 600;
+}
+
+.info p {
+    text-align: center;
+    font-size: 23px;
+    font-family: "Chelsea Market", system-ui;
+    font-weight: 200;
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+.info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+} */
+
+
+.us h3 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+/* CONTÊINER PRINCIPAL — duas colunas lado a lado */
+.info {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    width: 80%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* COLUNA DAS IMAGENS (empilhar) */
+.col-imagens {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.col-imagens img {
+    width: 350px;
+    border-radius: 25px;
+}
+
+/* COLUNA DO TEXTO */
+.col-texto p {
+    font-size: 3rem;
+    font-family: "Chelsea Market", system-ui;
+    font-weight: 200;
+    text-align: center;
+    max-width: 600px;
+}
+
+/* contato -------------------------------------------------------------------------------- */
+
+.contact {
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 2.5rem;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 2rem;
+}
+
+.contato-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #D7AF9F;
+    text-align: center;
+    font-size: 20px;
+    font-family: "Chelsea Market", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.contato-itens {
+    background-color: var(--DarkerShade);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    max-width: 3000px;
+    margin: 60;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+/* footer ----------------------------------------------------------------------------- */
+
+.footer {
+    /* background-color: var(--DarkerShade); */
+    height: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.footer img {
+    align-items: center;
+    width: 100%;
+    height: 500px;
+
+}
+
+.footer-content {
+    /* max-width: 1200px; */
+    margin: 0 0;
+    background-image: url(./Sem-título-1.png);
+    background-size: cover;
+    height: 50vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+
+}
+
+.footer-content p {
+    color: var(--LightPink-color);
+    margin-bottom: 1rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    color: #D7AF9F;
+}
+
+.social-link {
+
+    text-decoration: none;
+    transition: var(--transition);
+    font-weight: 500;
+    color: var(--LightPink-color);
+}
+
+.social-link:hover {
+    color: var(--Lightbrown-color);
+    transform: translateY(-2px);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    background-color: var(--Burntbrown);
+    color: var(--SoftBaby-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 99;
+    opacity: 1;
+    pointer-events: auto;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.back-to-top:hover {
+    background-color: rgb(238, 218, 202);
+    color: var(--OpaqueWine);
+    /* box-shadow: 0 8px 25px var(--DarkerShade) */
+    transform: translateY(-5px);
+}
+
+/* responsivo ---------------------------------------------------------------------- */
+
+/* tablet ------------------------------------------- */
+
+@media (max-width: 834px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .inicio {
+        padding: 4rem 5%;
+        min-height: 400px;
+    }
+
+    .about-content {
+        font-size: 2rem;
+    }
+
+    .carousel-text p {
+        font-size: 28px;
+    }
+
+    .cardapio {
+        width: 100%;
+    }
+
+    .us p{
+        font-size: 36.5px;
+    }
+
+    .inicio h2,
+    .cardapio h2,
+    .skills h2,
+    .contact h2 {
+        font-size: 2rem;
+    }
+
+    .about-content p {
+        text-align: left;
+    }
+
+    .col-texto {
+        font-size: 14.5px;
+    }
+
+    .footer img {
+        align-items: center;
+    }
+
+}
+
+/* celular ------------------------------------------- */
+
+@media (max-width: 480px) {
+
+
+    /* .menu-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .adopt {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .navbar {
+        padding: 1rem 5%;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .nav-links {
+        gap: 0.3rem;
+        font-size: 0.9rem;
+    } */
+
+    body {
+        font-size: 16px;
+        /* Ajusta o tamanho do texto */
+        padding: 0.4px;
+    }
+
+
+
+    h2,
+    h3 {
+        text-align: center;
+        line-height: 160px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .carousel-text h2 {
+        font-size: 28px;
+    }
+
+    /* menu-------------------------------------------------- */
+
+    .menu {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        font-size: 1.6rem;
+    }
+
+    .menu span {
+        font-size: 15rem;
+        text-align: center;
+        order: 1;
+    }
+
+    .menu img {
+        order: 2;
+    }
+
+    .menu-button {
+        width: 40%;
+        padding: 14px;
+    }
+
+    /* sobre nós ---------------------- */
+
+    .us p {
+        font-size: 16px;
+    }
+
+
+    img {
+        max-width: 100%;
+        /* Evita imagens “estourando” a tela */
+        height: auto;
+    }
+
+    nav {
+        flex-direction: column;
+        /* Empilha itens do menu */
+        align-items: flex-start;
+    }
+
+    .grid {
+        display: block;
+        /* Torna grade em uma coluna só */
+    }
+
+    .contato-itens {
+        flex-direction: column;
+        /* Empilha itens do menu */
+        align-items: flex-start;
+    }
+
+    .footer {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+.back-to-top {
+    width: 45px;
+    height: 45px;
+    right: 1rem;
+    font-size: 1.2rem;
+}
+
+.back-to-top {
+    width: 45px;
+    height: 45px;
+    right: 1rem;
+    font-size: 1.2rem;
+}
+
+* {
+    cursor: default;
+}
+ 
+/* Cursor personalizado ao selecionar texto */
+::selection {
+    cursor: url(./11zon_pata-de-miau\ \(1\).cur), text;
+    cursor: pointer
+}
+ 
+button:hover{
+    cursor: url(./11zon_pata-de-miau\ \(1\).cur), text;
+}
+
+* {
+    cursor: default;
+}
+ 
+/* Cursor personalizado ao selecionar texto */
+::selection {
+    cursor: url(./11zon_pata-de-miau\ \(1\).cur), text;
+}
+ 
+/* Cursor sobre elementos que possuem texto selecionável */
+p, h1, h2, h3, h4, h5, h6, a, li, span {
+    cursor: url(./11zon_pata-de-miau\ \(1\).cur), text;
+}
+
+/* POINTER **********************************/
+
+body::selection {
+
+    color: var(--SoftBaby-color);
+    background-color: rgb(172, 109, 85);
+}

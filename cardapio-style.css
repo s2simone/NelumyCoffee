@@ -1,0 +1,683 @@
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================================
+   VARIÁVEIS DE CORES
+   ============================================================ */
+:root {
+    --primary-color: #FCF0E6;
+    --secondary-color: #7A5151;
+    --accent-color: #C5815B;
+    --pink-salmon: #8C5648;
+    --baby-pink: #D7AF9F;
+    --baby-purple: #E0CEC0;
+    --SoftBaby-color: #E0CEC0;
+    --LightPink-color: #D7AF9F;
+    --Lightbrown-color: #C5815B;
+    --Burntbrown: #8C5648;
+    --OpaqueWine: #7A5151;
+    --DarkerShade: #4d2f2f;
+
+    --shadow: 0 10px 30px #7a515183;
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --white: #ffffff;
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: var(--pink-salmon);
+    background-color: var(--primary-color);
+    margin: 0;
+    padding: 0;
+}
+
+body::selection {
+    color: var(--white);
+    background-color: #ac6d55;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--DarkerShade);
+    animation: slidedown 0.5s ease-out;
+    /* box-shadow: var(--shadow); */
+}
+
+@keyframes slidedown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    /* <-- empurra logo para a esquerda e links para a direita */
+    align-items: center;
+    padding: 0.5rem 2rem;
+    /* espaço para o logo não encostar */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo img {
+    width: 150px;
+    display: block;
+}
+
+
+/* LINKS DO MENU */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-family: "Chelsea Market", system-ui;
+    position: relative;
+    transition: var(--transition);
+    font-weight: 400;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary-color);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ============================================================
+   GALERIA / MENU VISUAL
+   ============================================================ */
+.gallery {
+    padding: 2rem 5%;
+    padding-top: 1rem;
+    /* Aproxima do topo */
+
+    background-color: #8C5648;
+    background-color: #8c56482f;
+    background: linear-gradient(180deg,
+            #4d2f2f 0%,
+            /* #FCF0E6 50%, */
+            #E0CEC0 100%);
+}
+
+.gallery h2 {
+    font-size: 20rem;
+    /* Antes 8rem */
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-family: "coyote", sans-serif;
+    text-align: center;
+    color: #d4b9b9;
+}
+
+/* Mantém a galeria compacta, mas preserva 3 itens por linha */
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    /* Espaço equilibrado */
+}
+
+.gallery-item {
+    width: calc(33.333% - 1.5rem);
+    max-width: 250px;
+    /* 🔥 Limite máximo — ajuste como quiser */
+    aspect-ratio: 3 / 4;
+    /* Mantém a imagem vertical */
+    overflow: hidden;
+    border-radius: 80px;
+    position: relative;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Mantém a imagem centrada e vertical */
+    object-position: center;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 255, 0), #7a5151);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay h3,
+.gallery-overlay p {
+    color: var(--primary-color);
+    font-family: "Chelsea Market", system-ui;
+    animation: slideInUp 0.5s ease-out;
+}
+
+/* Galeria: tornar itens <a> clicáveis e responsivos */
+.gallery-grid a.gallery-item {
+    display: block;
+    width: calc(33.333% - 1.5rem);
+    max-width: 250px;
+    aspect-ratio: 3/4;
+    border-radius: 80px;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+}
+
+/* Responsividade galeria */
+@media (max-width: 768px) {
+    .gallery-grid a.gallery-item {
+        width: calc(50% - 1rem);
+        border-radius: 40px;
+    }
+
+    .menu-section {
+        height: auto;
+        padding: 2rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid a.gallery-item {
+        width: 100%;
+        border-radius: 20px;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    .item-title {
+        font-size: 1.5rem;
+    }
+
+    .item-text {
+        font-size: 0.9rem;
+    }
+
+    .menu-section {
+        padding: 1rem;
+    }
+}
+
+/* Suaviza o scroll para todos os links internos */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ============================================================
+   HERO / CARDÁPIO
+   ============================================================ */
+/* SEÇÃO PRINCIPAL */
+.hero {
+    background-color: #8c56482f;
+    background: linear-gradient(180deg,
+            #E0CEC0 0%,
+            /* #FCF0E6 50%, */
+            #c5825b8f 100%);
+
+    /* background: none; */
+    padding: 8rem 5%;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    animation: slideUp 0.8s ease-out 0.2s both;
+    max-width: 900px;
+}
+
+/* TÍTULOS DAS SEÇÕES (Bebidas Quentes, Frias, Sobremesas...) */
+.section-title {
+    font-size: 3.5rem;
+    font-family: "Chelsea Market", system-ui;
+    margin: 4rem 0 2rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* AGRUPAMENTO DE ITENS */
+.item-group {
+    margin-bottom: 2rem;
+}
+
+/* TÍTULO DE CADA ITEM (Café, Smoothies, Tortas...) */
+.item-title {
+    font-size: 2rem;
+    font-family: "Chelsea Market", system-ui;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* LISTA DE SABORES + PREÇO */
+.item-text {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    font-family: "Chelsea Market", system-ui;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* OPCIONAL → Deixa cada categoria com leve separação visual */
+.menu-section {
+    width: 100%;
+    height: 100vh;
+    /* tela inteira */
+    background-size: 100% 100%;
+    /* ESTICA totalmente */
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    padding: 4rem 2rem;
+}
+
+
+.menu-section:last-child {
+    border-bottom: none;
+}
+
+/*---------------------------------------------------------------------------------------
+IMAGENS DE FUNDO
+---------------------------------------------------------------------------------------*/
+
+
+/* ============================================================
+   SEÇÕES DO CARDÁPIO — CORRIGIDO
+   ============================================================ */
+
+.menu-section {
+    width: 100%;
+    height: 100vh;
+
+    background-size: auto 140vh;
+    /* aumenta a imagem */
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 2rem;
+}
+
+
+
+
+/* ============================================================
+   IMAGENS DE FUNDO — CORRIGIDAS
+   ============================================================ */
+
+/* .bebidas-quentes {
+    background-color: var(--baby-purple);
+}
+
+.bebidas-frias {
+    background-color: #e29059;
+}
+
+.sobremesas {
+    background-image: url("./fundos/3.png");
+}
+
+.salgados {
+    background-image: url("./fundos/4.png");
+} */
+
+
+
+
+/* ============================================================
+   CONTATO
+   ============================================================ */
+.contact h2 {
+    font-size: 30rem;
+    font-family: "coyote", sans-serif;
+    margin: 0 0 2rem 0;
+    text-align: center;
+}
+
+.contato-itens {
+    background-color: var(--pink-salmon);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 5%;
+    margin-bottom: 2rem;
+}
+
+.contato-info {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    color: var(--baby-pink);
+    font-size: 20px;
+    font-family: "Chelsea Market", system-ui;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+    background-color: var(--primary-color);
+    text-align: center;
+    padding: 2rem 5%;
+    font-family: "Chelsea Market", system-ui;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.social-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-link:hover {
+    color: var(--baby-pink);
+    transform: translateY(-3px);
+}
+
+/* ============================================================
+   SCROLL / TOPO
+   ============================================================ */
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    transition: var(--transition);
+    z-index: 99;
+}
+
+/* ============================================================
+   Cursor
+   ============================================================ */
+* {
+    cursor: default;
+}
+
+/* Cursor personalizado ao selecionar texto */
+::selection {
+    cursor: url(./11zon_pata-de-miau\ \(1\).cur), text;
+}
+
+/* Cursor sobre elementos que possuem texto selecionável */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a,
+li,
+span {
+    cursor: url(./11zon_pata-de-miau\ \(1\).cur), text;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 768px) {
+    .navbar {
+        /* flex-direction: column; */
+        gap: 1rem;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .hero {
+        padding: 4rem 5%;
+        min-height: 400px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .gallery-item {
+        width: 100%;
+    }
+
+    .contact h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        gap: 0.3rem;
+        font-size: 0.9rem;
+    }
+
+    .back-to-top {
+        width: 45px;
+        height: 45px;
+        right: 1rem;
+        font-size: 1.2rem;
+    }
+}
+
+/* =========================
+   TABLET (entre 481px e 768px)
+   ========================= */
+@media (min-width: 481px) and (max-width: 768px) {
+
+    /* Navbar */
+    .logo img {
+        width: 120px;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    /* Seções do cardápio */
+    .menu-section {
+        padding: 3rem 2rem;
+        height: auto;
+    }
+
+    .section-title {
+        font-size: 3rem;
+    }
+
+    .item-title {
+        font-size: 1.7rem;
+    }
+
+    .item-text {
+        font-size: 0.95rem;
+    }
+
+    /* Galeria */
+    .gallery h2 {
+        font-size: 6rem;
+    }
+
+    .gallery-grid a.gallery-item {
+        width: calc(50% - 1rem);
+        max-width: 220px;
+        border-radius: 40px;
+    }
+
+    /* Contato */
+    .contato-itens {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+/* =========================
+   CELULAR (até 480px)
+   ========================= */
+@media (max-width: 480px) {
+    .logo img {
+        max-width: 1400px;
+        margin: 0 auto;
+        /* width: 100px; */
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1400px;
+        margin: 0 auto;
+
+    }
+
+    .nav-links {
+        max-width: 1400px;
+        /* margin: 0 auto; */
+        font-size: 0.85rem;
+
+    }
+
+    /* Seções do cardápio */
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .item-title {
+        font-size: 1.4rem;
+    }
+
+    .item-text {
+        font-size: 0.85rem;
+    }
+
+    .menu-section {
+        padding: 1rem 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    /* Galeria */
+    .gallery h2 {
+        font-size: 9rem;
+    }
+
+    .gallery-grid a.gallery-item {
+
+        width: 70%;
+        max-width: 100%;
+        border-radius: 20px;
+    }
+
+    /* Contato */
+    .contato-itens {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .contact h2 {
+        font-size: 10rem;
+    }
+
+    .contato-itens img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .contato-info {
+        font-size: 18px;
+    }
+}
